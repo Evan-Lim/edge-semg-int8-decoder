@@ -45,17 +45,18 @@ Five functional intent primitives from a single uninterrupted Exercise B (`E2`) 
 │   ├── experiment_results.json      # Complete machine-verified 27-subject outputs & statistics
 │   └── references_verified.json     # Live Crossref/arXiv verified reference metadata
 ├── requirements.txt
+├── requirements-lock.txt            # Exact pinned environment (Python 3.14.4, PyTorch 2.16.0+cpu, scikit-learn 1.10.0)
 └── LICENSE
 ```
 
 ## Reproducing All Results
 
 1. Obtain Ninapro DB1 (`S1`–`S27`) from the official [Ninapro Repository](https://ninapro.hevs.ch/) and set `DB1_ROOT` in `src/run_experiments.py`.
-2. Install dependencies:
+2. Install dependencies (or use `requirements-lock.txt` for the exact pinned experiment environment: Python 3.14.4, PyTorch 2.16.0+cpu, scikit-learn 1.10.0, SciPy 1.18.1, NumPy 2.5.5):
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
-   pip install -r requirements.txt
+   pip install -r requirements-lock.txt
    ```
 3. Run the complete 27-subject experimental suite, figure generator, and manuscript builder:
    ```bash
