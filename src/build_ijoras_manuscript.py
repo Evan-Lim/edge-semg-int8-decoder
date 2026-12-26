@@ -620,17 +620,19 @@ def patch_footnotes_in_docx(docx_path: str):
                 root = etree.fromstring(data)
                 for fn in list(root.findall(f"{{{W_NS}}}footnote")):
                     fid = fn.attrib.get(f"{{{W_NS}}}id")
-                    if fid in ("-1", "0"):
+                    ftype = fn.attrib.get(f"{{{W_NS}}}type")
+                    # NEVER remove system footnotes (separator=-1, continuationSeparator=0, continuationNotice=1)!
+                    if ftype is not None or fid in ("-1", "0", "1"):
                         continue
                     if fid != "2":
-                        root.remove(fn)
                         continue
                     for ch in list(fn):
                         fn.remove(ch)
                     p1 = etree.fromstring(
                         f'<w:p xmlns:w="{W_NS}"><w:pPr><w:pStyle w:val="FootnoteText"/><w:spacing w:after="20"/></w:pPr>'
+                        '<w:r><w:rPr><w:rStyle w:val="FootnoteReference"/><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="16"/><w:szCs w:val="16"/></w:rPr><w:t>*</w:t></w:r>'
                         '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="16"/><w:szCs w:val="16"/></w:rPr>'
-                        '<w:t>*Corresponding author email: evanlim804@gmail.com</w:t></w:r></w:p>'
+                        '<w:t xml:space="preserve">Corresponding Author email: evanlim804@gmail.com</w:t></w:r></w:p>'
                     )
                     p2 = etree.fromstring(
                         f'<w:p xmlns:w="{W_NS}"><w:pPr><w:pStyle w:val="FootnoteText"/><w:spacing w:after="0"/></w:pPr>'
