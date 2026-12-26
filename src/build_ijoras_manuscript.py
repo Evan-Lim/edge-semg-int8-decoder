@@ -834,8 +834,8 @@ def build_manuscript():
         "manuscript, all storage sizes computed in our experiments use strict binary units (KiB and MiB, where "
         "1 KiB equals 1,024 bytes and 1 MiB equals 1,024 KiB), while published literature values in Table 1 "
         "retain their originally reported KB or MB units. Integer compute counts are defined in integer "
-        "operations (OPs, with 1 MAC equal to 2 OPs) and million integer operations (MOPs, one million or "
-        "10^6^ OPs). The primary contributions of this work are fourfold."
+        "operations (OPs, with 1 MAC equal to 2 OPs) and million integer operations (MOPs, equal to "
+        "1,000,000 OPs or 10\u2076 OPs). The primary contributions of this work are fourfold."
     )
 
     add_body(
@@ -942,7 +942,7 @@ def build_manuscript():
         [f"Benitez et al. (2025) {ct.cite('benitez2025')}", "DB2/DB3 finger cls.", "Within-subj. split", "Lightweight 1D/2D CNN", "Embedded MCU", "Edge finger decoding"],
         [f"Marbán Salgado et al. {ct.cite('marban2025')}", "Custom 1-ch (6 cls)", "Within-subj. split", "Bare-metal C ANN", "ESP32 (LX6)", "93.1%, 0.17 ms"],
         [f"Gómez Izquierdo et al. {ct.cite('gomez2026')}", "Wrist reg. (5 subj.)", "Within-subj. continuous", "TinyML CNN (29.2 KB)", "Cortex-M7", "R^2^ = 0.92 (isolated wrist), 4.0 ms"],
-        [f"Barrett and Hartley (Preprint) {ct.cite('barrett2026')}", "DB2 (40 subj., 7 cls)", "Leak-safe rep. split", "DS-CNN (27.5 KB INT8)", "Analytical", "75.2% win / 94.0% exec"],
+        [f"Barrett and Hartley (Preprint) {ct.cite('barrett2026')}", "DB2 (40 subj., 7 cls)", "Within-user leak-safe rep.", "DS-CNN (27.5 KB INT8)", "Analytical", "75.2% win / 94.0% exec"],
         [f"Fasulo et al. (2026) {ct.cite('fasulo2026')}", "DB5/DB8/UCI-EMG", "Pretrain + fine-tune", "TinyMyo (3.6 MB Transf.)", "GAP9 MCU", "88.0 to 97.6%, 44.9 mJ"],
         ["This Work (Full QAT)", "DB1 Ex. B (27 subj., 5 cls)", "Leak-safe rep. + 5-CV", "1D-CNN (42.5 KiB raw)", "6 MCU Roofline", f"{pct1(exp2['CNN_Static_QAT']['bal_acc_mean'])} win / {pct1(exp2['CNN_Static_QAT']['per_exec_bal_acc_mean'])} exec"],
     ]
@@ -1078,7 +1078,9 @@ def build_manuscript():
         "samples (100 ms) adjacent to the previous movement offset were trimmed to prevent relaxation bleed, "
         "and the remaining tail was capped at the final 200 samples (2.0 s) directly preceding gesture onset. "
         "Because every selected active repetition is separated by an adjacent Rest span in Exercise B, this "
-        "backward scan yields disjoint 1-to-1 coupled rest segments that inherit repetition index *r*, "
+        "backward scan yields disjoint 1-to-1 coupled rest segments that inherit repetition index *r* "
+        "(retaining all 1,080 active segments and 1,080 coupled Rest segments across the 27 subjects with zero "
+        "skipped repetitions, producing 67,768 active windows and 39,960 Rest windows, or a 37.1% Rest share), "
         "guaranteeing both a realistic Rest class share and zero sample overlap across folds. Partitioning was "
         "executed strictly at the repetition index level before generating 200 ms windows (20 samples at 100 Hz) "
         "with a 50 ms hop (5 samples). Per-channel z-score normalization parameters (mean and standard deviation "
@@ -1140,16 +1142,19 @@ def build_manuscript():
         "(42 plus zero-based subject index). Training used class-weighted cross-entropy loss to prevent "
         "Rest-class dominance, the Adam optimizer (initial learning rate 0.002, weight decay 0.0001, batch size "
         "128), and cosine annealing over 30 epochs in the primary chronological protocol and 22 epochs per fold "
-        "in five-fold cross-validation. All epoch budgets were fixed a priori before test evaluation, using "
-        "22 epochs across the 135 cross-validation fits to keep total runtime tractable once training loss "
-        "plateaued near epoch 20.",
+        "in five-fold cross-validation. All epoch budgets were fixed a priori before test evaluation from "
+        "training-only pilot curves (where training loss stabilized near epoch 20) without inspecting held-out "
+        "folds, keeping total runtime tractable across the 135 cross-validation fits.",
         indent=False,
     )
 
     add_body(
         doc,
         "Four precision variants of the identical architecture were trained and benchmarked per subject. "
-        "Variant 1 is the FP32 baseline. Variant 2 reproduces the original PyTorch dynamic quantization call "
+        "Throughout this study, 'full INT8' denotes INT8-quantized weights and activations across every "
+        "convolutional and linear layer, while stored quantized biases and multiply-accumulate registers remain "
+        "32-bit integers per standard embedded inference kernels. Variant 1 is the FP32 baseline. Variant 2 "
+        "reproduces the original PyTorch dynamic quantization call "
         "(fbgemm backend), where both Linear and Conv1d modules were explicitly requested, yet PyTorch silently "
         "left all Conv1d weights in FP32 while converting only Linear layers to INT8. Variant 3 performs full "
         "static INT8 PTQ via torch.ao.quantization.get_default_qconfig('fbgemm') (HistogramObserver with "
@@ -1173,8 +1178,9 @@ def build_manuscript():
         "An idealized bit-width ratio predicts a 4.0x size reduction when converting 32-bit floats to 8-bit "
         "integers. In real serialized artifacts and microcontroller Flash binaries, exact total storage obeys "
         "(1), where *M*~schema~ is fixed serialization metadata, *N*~w,l~ and *N*~b,l~ denote weight and bias "
-        "counts in layer *l*, *b*~w,l~ in {32, 16, 8} is weight bit-width, *b*~b,l~ = 32 is the mandatory 32-bit "
-        "integer bias accumulation precision required to prevent overflow during INT8 multiply-accumulate loops, "
+        "counts in layer *l*, *b*~w,l~ in {32, 16, 8} is stored weight bit-width, *b*~b,l~ = 32 is the stored "
+        "32-bit integer bias width used by standard quantized convolution and dense kernels (distinct from, "
+        "though matching the width of, the 32-bit integer MAC accumulator register used during execution), "
         "and *M*~q,l~ accounts for per-channel scale factors (4 bytes), zero-points (1 byte), and quantization nodes.",
         indent=False,
     )
@@ -1291,7 +1297,7 @@ def build_manuscript():
         "cycle, corresponding to \u03B7 = 29.65% of the 2.0 MACs per cycle SMLAD dual-16-bit peak). For the "
         "remaining microcontroller cores, we adopted conservative platform-specific sustained rates grounded in "
         "architectural pipelines, specifically 0.45 effective MACs per cycle for Cortex-M4F (\u03B7 = 22.5% of "
-        "the 2.0 SMLAD peak without dual-issue execution or L1 cache), 0.20 effective MACs per cycle for "
+        "the 2.0 SMLAD peak, reflecting the single-issue Cortex-M4F execution pipeline), 0.20 effective MACs per cycle for "
         "scalar Xtensa LX6 on ESP32 (\u03B7 = 20.0% of its 1.0 scalar peak), 0.65 effective MACs per cycle for "
         "dual-issue DTCM-equipped Cortex-M7 on STM32H743 (\u03B7 = 32.5% of the 2.0 SMLAD peak), and 1.50 "
         "effective MACs per cycle for 128-bit PIE vector extensions on ESP32-S3 (\u03B7 = 18.75% of its 8.0 "
@@ -1337,9 +1343,10 @@ def build_manuscript():
         "the independent experimental unit to prevent pseudoreplication. Four complementary metrics were "
         "computed per subject, namely per-window balanced accuracy (macro recall across all five classes), "
         "per-execution balanced accuracy (where each contiguous active contraction repetition and each coupled "
-        "pre-repetition Rest interval receives a unique execution identifier and ground-truth class label, "
-        "windows sharing an identifier are aggregated by majority vote identically across every model, and "
-        "per-class execution recalls are averaged across all five classes), Active Macro-F1 (macro F1 "
+        "pre-repetition Rest interval receives a unique execution identifier, assigning ground-truth class 0 "
+        "to every coupled Rest interval and classes 1 through 4 to each active contraction repetition, with "
+        "windows sharing an identifier aggregated by majority vote identically across every model before "
+        "averaging per-class execution recalls across all five classes), Active Macro-F1 (macro F1 "
         "restricted to the four active gestures excluding Rest), and Rest false-activation rate (Rest FAR, "
         "the proportion of Rest windows misclassified into any active gesture). Group summaries report mean, "
         "standard deviation, and two-sided 95% bias-corrected and accelerated (BCa) bootstrap confidence "
@@ -1362,7 +1369,8 @@ def build_manuscript():
         "paired comparisons of quantized models against FP32 were supplemented with Two One-Sided Tests (TOST) "
         f"equivalence testing {ct.cite('lakens2017')} using two one-sided paired t-tests (*df* = 26, reporting "
         "*p*~TOST~ = max(*p*~lower~, *p*~upper~)) and the corresponding two-sided 90% paired t-confidence "
-        "interval across the 27 subject-level differences at pre-specified margins of +/-1.0% and +/-1.5%. "
+        "interval computed on the exact same 27 subject-level paired accuracy differences (in percentage points) "
+        "at pre-specified margins of +/-1.0% and +/-1.5%. "
         "Finally, subject-level signal quality was quantified prior to fold z-score "
         "normalization using Bonato's channel-averaged SNR, defined as the 10-channel mean of 10 log~10~ of "
         "the sample-variance ratio between all Exercise B samples belonging to the four selected active "
@@ -1444,21 +1452,23 @@ def build_manuscript():
         "remained in torch.float32 while only classifier Linear layers converted to qint8. By contrast, "
         "BatchNorm-folded full static INT8 PTQ and QAT converted every Conv1d and Linear tensor to INT8, "
         f"shrinking the measured PyTorch serialized artifact to {audit['pth_static_kb']:.2f} KiB "
-        f"({audit['compression_pth_static']:.2f}x compression, 67.44% reduction). In an analytical packed-runtime "
-        "INT8 payload assembled from the converted INT8 weights, INT32 biases, per-channel weight quantization "
-        "parameters, and per-tensor activation quantization parameters, summing the components (40,832 bytes of "
-        "INT8 weights at 1 byte each, 1,172 bytes of INT32 biases at 4 bytes across 293 output channels, "
-        "1,465 bytes of per-channel weight quantization parameters at 4 bytes FP32 scale plus 1 byte INT8 "
-        "zero-point per output channel, and 48 bytes of per-tensor activation quantization parameters across "
-        "the six activation quantization points, namely the QuantStub model input and the five quantized layer "
-        "outputs Conv1d~1~, Conv1d~2~, Conv1d~3~, Linear~1~, and Linear~2~ feeding DeQuantStub, at 4 bytes FP32 "
-        f"scale plus 4 bytes INT32 zero-point each) yields 43,517 bytes ({audit['raw_static_kb']:.2f} KiB "
-        f"analytical raw INT8 payload, {audit['compression_raw_static']:.2f}x raw compression). Adding an "
-        "estimated 4.5 KiB FlatBuffer schema overhead gives a pre-hardware TFLite Micro FlatBuffer projection "
-        f"of approximately {audit['tflm_static_int8_est_kb']:.1f} KiB, which is distinct from both the measured "
-        "PyTorch container and a compiled firmware binary because no TFLite Micro image was built or flashed in "
-        "this software-layer study. Figure 2 visualizes both the accuracy-versus-storage Pareto frontier and the "
-        "byte-level decomposition across measured serialized containers and analytically estimated runtime payloads."
+        f"({audit['compression_pth_static']:.2f}x compression, 67.44% reduction). Under a specified analytical "
+        "packed-payload representation (defined by 1-byte INT8 weights, 4-byte INT32 biases, 5-byte per-channel "
+        "weight quantization records, and 8-byte per-tensor activation quantization records, acknowledging that "
+        "specific deployment runtimes pack metadata differently), summing these assumed field widths (40,832 "
+        "bytes of INT8 weights, 1,172 bytes of INT32 biases across 293 output channels, 1,465 bytes of "
+        "per-channel weight quantization parameters at 4 bytes FP32 scale plus 1 byte INT8 zero-point per "
+        "output channel, and 48 bytes of per-tensor activation quantization parameters across the six "
+        "activation quantization points, namely the QuantStub model input and the five quantized layer outputs "
+        "Conv1d~1~, Conv1d~2~, Conv1d~3~, Linear~1~, and Linear~2~ feeding DeQuantStub, at 4 bytes FP32 scale "
+        f"plus 4 bytes INT32 zero-point each) yields an estimated 43,517 bytes ({audit['raw_static_kb']:.2f} "
+        f"KiB specified analytical raw INT8 payload estimate, {audit['compression_raw_static']:.2f}x raw "
+        "compression). Adding an estimated 4.5 KiB FlatBuffer overhead gives a pre-hardware TFLite Micro "
+        f"FlatBuffer projection of approximately {audit['tflm_static_int8_est_kb']:.1f} KiB, which is "
+        "explicitly an analytical estimate rather than a measured TFLite file or compiled firmware binary "
+        "because no TFLite Micro image was built or flashed in this software-layer study. Figure 2 visualizes "
+        "both the accuracy-versus-storage Pareto frontier and the byte-level decomposition across measured "
+        "serialized containers and analytically estimated runtime payloads."
     )
 
     add_wide_figure(
@@ -1538,7 +1548,7 @@ def build_manuscript():
 
     t4_rows = [
         ["LDA (50 TD feat.)", "3.7 KiB / 1.0 KiB", fmt_ci(exp2["LDA"]), pct(exp2["LDA"]["per_exec_bal_acc_mean"]), pct(exp2["LDA"]["active_macro_f1_mean"]), pct(exp2["LDA"]["rest_far_mean"]), f"{exp3['LDA']['bal_acc_mean']*100:.2f} +/- {exp3['LDA']['bal_acc_sd']*100:.2f}%", f"{st['avg_ranks']['LDA']:.2f}"],
-        ["Random Forest (50 TD)", "6.95 MiB / 6.79 MiB", fmt_ci(exp2["RandomForest"]), pct(exp2["RandomForest"]["per_exec_bal_acc_mean"]), pct(exp2["RandomForest"]["active_macro_f1_mean"]), pct(exp2["RandomForest"]["rest_far_mean"]), f"{exp3['RandomForest']['bal_acc_mean']*100:.2f} +/- {exp3['RandomForest']['bal_acc_sd']*100:.2f}%", f"{st['avg_ranks']['RandomForest']:.2f}"],
+        ["Random Forest (50 TD)", "6.95 / 6.79 MiB (S1)", fmt_ci(exp2["RandomForest"]), pct(exp2["RandomForest"]["per_exec_bal_acc_mean"]), pct(exp2["RandomForest"]["active_macro_f1_mean"]), pct(exp2["RandomForest"]["rest_far_mean"]), f"{exp3['RandomForest']['bal_acc_mean']*100:.2f} +/- {exp3['RandomForest']['bal_acc_sd']*100:.2f}%", f"{st['avg_ranks']['RandomForest']:.2f}"],
         ["1D-CNN FP32", f"{sizes['CNN_FP32']:.1f} KiB / {audit['raw_fp32_kb']:.1f} KiB", fmt_ci(exp2["CNN_FP32"]), pct(exp2["CNN_FP32"]["per_exec_bal_acc_mean"]), pct(exp2["CNN_FP32"]["active_macro_f1_mean"]), pct(exp2["CNN_FP32"]["rest_far_mean"]), f"{exp3['CNN_FP32']['bal_acc_mean']*100:.2f} +/- {exp3['CNN_FP32']['bal_acc_sd']*100:.2f}%", f"{st['avg_ranks']['CNN_FP32']:.2f}"],
         ["1D-CNN Dynamic INT8", f"{sizes['CNN_Dynamic_INT8']:.1f} KiB / {audit['raw_dyn_kb']:.1f} KiB", fmt_ci(exp2["CNN_Dynamic_INT8"]), pct(exp2["CNN_Dynamic_INT8"]["per_exec_bal_acc_mean"]), pct(exp2["CNN_Dynamic_INT8"]["active_macro_f1_mean"]), pct(exp2["CNN_Dynamic_INT8"]["rest_far_mean"]), "Omitted (FP32 Conv1d)", f"{st['avg_ranks']['CNN_Dynamic_INT8']:.2f}"],
         ["1D-CNN Static PTQ", f"{sizes['CNN_Static_PTQ']:.1f} KiB / {audit['raw_static_kb']:.1f} KiB", fmt_ci(exp2["CNN_Static_PTQ"]), pct(exp2["CNN_Static_PTQ"]["per_exec_bal_acc_mean"]), pct(exp2["CNN_Static_PTQ"]["active_macro_f1_mean"]), pct(exp2["CNN_Static_PTQ"]["rest_far_mean"]), f"{exp3['CNN_Static_PTQ']['bal_acc_mean']*100:.2f} +/- {exp3['CNN_Static_PTQ']['bal_acc_sd']*100:.2f}%", f"{st['avg_ranks']['CNN_Static_PTQ']:.2f}"],
