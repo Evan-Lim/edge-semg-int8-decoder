@@ -1675,8 +1675,7 @@ def build_manuscript():
     add_body(
         doc,
         "The author thanks the Ninapro research consortium for maintaining open access to the Ninapro DB1 "
-        "electromyography repository and acknowledges the Faculty of Engineering, University of Malaya, for "
-        "academic support. The author also appreciates the constructive feedback of anonymous peer reviewers.",
+        "surface electromyography repository, which made the reproducible evaluation in this study possible.",
         indent=False,
     )
 
