@@ -97,7 +97,7 @@ def make_fig1_pipeline(res: dict) -> None:
             "10 active MyoBock channels",
             "100 Hz RMS envelopes",
             "5 functional intent classes",
-            "(Rest, Open, Grasp, Flex, Ext)"
+            "(Rest, Open, Fist, Flex, Ext)"
         ],
         fc="#EBF4FF", ec="#1E4E8C"
     )
@@ -303,7 +303,7 @@ def make_fig3_cm_and_stress(res: dict) -> None:
 
     cm = np.asarray(res["exp2_chronological_summary"]["CNN_Static_QAT"]["pooled_cm"], dtype=np.float64)
     cm_norm = cm / np.maximum(cm.sum(axis=1, keepdims=True), 1.0) * 100.0
-    short_names = ["Rest", "Hand\nOpen", "Power\nGrasp", "Wrist\nFlex.", "Wrist\nExt."]
+    short_names = ["Rest", "Hand\nOpen", "Closed\nFist", "Wrist\nFlex.", "Wrist\nExt."]
 
     im = ax1.imshow(cm_norm, cmap="Blues", vmin=0, vmax=100, aspect="auto")
     for i in range(5):
