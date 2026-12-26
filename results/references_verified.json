@@ -1,0 +1,666 @@
+{
+  "feigin2025": {
+    "key": "feigin2025",
+    "type": "journal-article",
+    "authors": [
+      "V.L. Feigin",
+      "M. Brainin",
+      "B. Norrving",
+      "S.O. Martins",
+      "J. Pandian",
+      "P. Lindsay",
+      "M. F Grupper",
+      "I. Rautalin"
+    ],
+    "title": "World Stroke Organization: Global Stroke Fact Sheet 2025",
+    "container": "International Journal of Stroke",
+    "volume": "20",
+    "issue": "2",
+    "page": "132-144",
+    "year": 2025,
+    "doi": "https://doi.org/10.1177/17474930241308142",
+    "url": ""
+  },
+  "carnevale2025": {
+    "key": "carnevale2025",
+    "type": "journal-article",
+    "authors": [
+      "A. Carnevale",
+      "G. Nicodemi",
+      "M.G. Pisani",
+      "A. Lalli",
+      "F.S. di Luzio",
+      "P. D'Hooghe",
+      "L. Zollo",
+      "E. Schena",
+      "U.G. Longo"
+    ],
+    "title": "Portable exoskeletons for upper limb rehabilitation: A systematic review",
+    "container": "Journal of Experimental Orthopaedics",
+    "volume": "12",
+    "issue": "3",
+    "page": "e70416",
+    "year": 2025,
+    "doi": "https://doi.org/10.1002/jeo2.70416",
+    "url": ""
+  },
+  "ji2025": {
+    "key": "ji2025",
+    "type": "journal-article",
+    "authors": [
+      "X. Ji",
+      "X. Lu",
+      "Y. Xu",
+      "W. Zhang",
+      "H. Yang",
+      "C. Yin",
+      "H. Wang",
+      "C. Ren",
+      "Y. Ji",
+      "Y. Li",
+      "G. Huang",
+      "Y. Shen"
+    ],
+    "title": "Effects and neural mechanisms of a brain\u2013computer interface-controlled soft robotic glove on upper limb function in patients with subacute stroke: a randomized controlled fNIRS study",
+    "container": "Journal of NeuroEngineering and Rehabilitation",
+    "volume": "22",
+    "issue": "1",
+    "page": "171",
+    "year": 2025,
+    "doi": "https://doi.org/10.1186/s12984-025-01704-x",
+    "url": ""
+  },
+  "tay2026": {
+    "key": "tay2026",
+    "type": "journal-article",
+    "authors": [
+      "K.W.E. Tay",
+      "P.K. Tam",
+      "Q. Xie",
+      "H.S. Lai",
+      "W.K. Yuen",
+      "X.M.L. Lim",
+      "S.L. Ng",
+      "M. Lim",
+      "L.M. Ong",
+      "W.A. Tan",
+      "S. Rosli",
+      "J.H. Lim"
+    ],
+    "title": "Efficacy of a soft robotic exoskeleton for upper-limb rehabilitation in subacute stroke inpatient rehabilitation: a randomised controlled trial",
+    "container": "Journal of NeuroEngineering and Rehabilitation",
+    "volume": "23",
+    "issue": "1",
+    "page": "275",
+    "year": 2026,
+    "doi": "https://doi.org/10.1186/s12984-026-02133-0",
+    "url": ""
+  },
+  "sarhan2023": {
+    "key": "sarhan2023",
+    "type": "journal-article",
+    "authors": [
+      "S.M. Sarhan",
+      "M.Z. Al-Faiz",
+      "A.M. Takhakh"
+    ],
+    "title": "A review on EMG/EEG based control scheme of upper limb rehabilitation robots for stroke patients",
+    "container": "Heliyon",
+    "volume": "9",
+    "issue": "8",
+    "page": "e18308",
+    "year": 2023,
+    "doi": "https://doi.org/10.1016/j.heliyon.2023.e18308",
+    "url": ""
+  },
+  "gomez2026": {
+    "key": "gomez2026",
+    "type": "proceedings-article",
+    "authors": [
+      "G.G. Izquierdo",
+      "A. Xu",
+      "S. Micera"
+    ],
+    "title": "Bridging the Embedded Gap: A TinyML Framework for Simultaneous and Proportional Control of Wrist Kinematics",
+    "container": "2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+    "volume": "",
+    "issue": "",
+    "page": "6198-6205",
+    "year": 2026,
+    "doi": "https://doi.org/10.1109/IROS61738.2026.11776820",
+    "url": ""
+  },
+  "barrett2026": {
+    "key": "barrett2026",
+    "type": "posted-content",
+    "authors": [
+      "S. Barrett",
+      "W. Hartley"
+    ],
+    "title": "A Leak-Safe Within-User Benchmark for Compact Surface-EMG Grasp Decoding, with a Causal Sequence-Reasoning Decoder",
+    "container": "",
+    "volume": "",
+    "issue": "",
+    "page": "",
+    "year": 2026,
+    "doi": "https://doi.org/10.20944/preprints202606.1365.v2",
+    "url": ""
+  },
+  "fasulo2026": {
+    "key": "fasulo2026",
+    "type": "journal-article",
+    "authors": [
+      "M. Fasulo",
+      "G. Spacone",
+      "T.M. Ingolfsson",
+      "Y. Li",
+      "L. Benini",
+      "A. Cossettini"
+    ],
+    "title": "TinyMyo: a Tiny Foundation Model for Flexible EMG Signal Processing at the Edge",
+    "container": "IEEE Transactions on Biomedical Engineering",
+    "volume": "",
+    "issue": "",
+    "page": "1-12",
+    "year": 2026,
+    "doi": "https://doi.org/10.1109/TBME.2026.3736157",
+    "url": ""
+  },
+  "marban2025": {
+    "key": "marban2025",
+    "type": "journal-article",
+    "authors": [
+      "J. Antonio Marb\u00e1n Salgado",
+      "J.A.S. Espino",
+      "R. Alan Beltr\u00e1n Vargas",
+      "J. Licea-Rodr\u00edguez",
+      "J. Jes\u00fas Escobedo-Alatorre",
+      "H. Miguel Buenabad Arias",
+      "E. Rodr\u00edguez Salgado"
+    ],
+    "title": "Single-Channel sEMG Hand Gesture Classification Using an Artificial Neural Network Implemented on an ESP32 Microcontroller",
+    "container": "IEEE Access",
+    "volume": "13",
+    "issue": "",
+    "page": "142457-142466",
+    "year": 2025,
+    "doi": "https://doi.org/10.1109/ACCESS.2025.3598649",
+    "url": ""
+  },
+  "benitez2025": {
+    "key": "benitez2025",
+    "type": "journal-article",
+    "authors": [
+      "V.H. Benitez",
+      "J. Pacheco",
+      "G. Cuamea-Cruz"
+    ],
+    "title": "Lightweight Deep Learning for sEMG-Based Fingers Position Classification and Embedded System Deployment",
+    "container": "IEEE Access",
+    "volume": "13",
+    "issue": "",
+    "page": "38181-38194",
+    "year": 2025,
+    "doi": "https://doi.org/10.1109/ACCESS.2025.3545827",
+    "url": ""
+  },
+  "lu2023": {
+    "key": "lu2023",
+    "type": "proceedings-article",
+    "authors": [
+      "J. Lu",
+      "P. Liang",
+      "J.C. Rhim",
+      "X. Zhang",
+      "Z. Qin"
+    ],
+    "title": "EffiE: Efficient Convolutional Neural Network for Real-Time EMG Pattern Recognition System on Edge Devices",
+    "container": "2023 11th International IEEE/EMBS Conference on Neural Engineering (NER)",
+    "volume": "",
+    "issue": "",
+    "page": "1-5",
+    "year": 2023,
+    "doi": "https://doi.org/10.1109/NER52421.2023.10123741",
+    "url": ""
+  },
+  "burrello2022": {
+    "key": "burrello2022",
+    "type": "proceedings-article",
+    "authors": [
+      "A. Burrello",
+      "F.B. Morghet",
+      "M. Scherer",
+      "S. Benatti",
+      "L. Benini",
+      "E. Macii",
+      "M. Poncino",
+      "D.J. Pagliari"
+    ],
+    "title": "Bioformers: Embedding Transformers for Ultra-Low Power sEMG-based Gesture Recognition",
+    "container": "2022 Design, Automation &amp; Test in Europe Conference &amp; Exhibition (DATE)",
+    "volume": "",
+    "issue": "",
+    "page": "1443-1448",
+    "year": 2022,
+    "doi": "https://doi.org/10.23919/DATE54114.2022.9774639",
+    "url": ""
+  },
+  "bandini2023": {
+    "key": "bandini2023",
+    "type": "journal-article",
+    "authors": [
+      "V. Bandini",
+      "I. Carpinella",
+      "A. Marzegan",
+      "J. Jonsdottir",
+      "C.A. Frigo",
+      "L. Avanzino",
+      "E. Pelosin",
+      "M. Ferrarin",
+      "T. Lencioni"
+    ],
+    "title": "Surface-Electromyography-Based Co-Contraction Index for Monitoring Upper Limb Improvements in Post-Stroke Rehabilitation: A Pilot Randomized Controlled Trial Secondary Analysis",
+    "container": "Sensors",
+    "volume": "23",
+    "issue": "17",
+    "page": "7320",
+    "year": 2023,
+    "doi": "https://doi.org/10.3390/s23177320",
+    "url": ""
+  },
+  "wang2025jelekin": {
+    "key": "wang2025jelekin",
+    "type": "journal-article",
+    "authors": [
+      "Y. Wang",
+      "L. Zhong",
+      "M. Jin",
+      "D. Liao",
+      "A.J. Privitera",
+      "A.Y. Wong",
+      "G.C. Fong",
+      "S.-C. Bao",
+      "R. Sun"
+    ],
+    "title": "Assessing stroke-induced abnormal muscle coactivation in the upper limb using the surface EMG co-contraction Index: A systematic review",
+    "container": "Journal of Electromyography and Kinesiology",
+    "volume": "81",
+    "issue": "",
+    "page": "102985",
+    "year": 2025,
+    "doi": "https://doi.org/10.1016/j.jelekin.2025.102985",
+    "url": ""
+  },
+  "ni2026": {
+    "key": "ni2026",
+    "type": "journal-article",
+    "authors": [
+      "S. Ni",
+      "M.A.A. Al-Qaness"
+    ],
+    "title": "ECNN-CS: Efficient Convolutional Neural Network by Channel and Spatial Fusion for Hand Gesture Recognition Using sEMG Sensors",
+    "container": "IEEE Sensors Journal",
+    "volume": "26",
+    "issue": "4",
+    "page": "6487-6497",
+    "year": 2026,
+    "doi": "https://doi.org/10.1109/jsen.2025.3648587",
+    "url": ""
+  },
+  "gehlot2025": {
+    "key": "gehlot2025",
+    "type": "journal-article",
+    "authors": [
+      "N. Gehlot",
+      "R. Kumar",
+      "S. Hans",
+      "P. Nkomozepi"
+    ],
+    "title": "1D Convolutional Neural Architecture Search for sEMG Hand Gesture Recognition",
+    "container": "SN Computer Science",
+    "volume": "6",
+    "issue": "7",
+    "page": "789",
+    "year": 2025,
+    "doi": "https://doi.org/10.1007/s42979-025-04324-3",
+    "url": ""
+  },
+  "lamaakal2026": {
+    "key": "lamaakal2026",
+    "type": "journal-article",
+    "authors": [
+      "I. Lamaakal",
+      "C. Yahyati",
+      "K.E. Makkaoui",
+      "I. Ouahbi"
+    ],
+    "title": "Joint entropy-aware quantization for energy-efficient TinyML human activity recognition on IoT edge devices",
+    "container": "Scientific Reports",
+    "volume": "16",
+    "issue": "1",
+    "page": "33827",
+    "year": 2026,
+    "doi": "https://doi.org/10.1038/s41598-026-72683-9",
+    "url": ""
+  },
+  "atzori2014": {
+    "key": "atzori2014",
+    "type": "journal-article",
+    "authors": [
+      "M. Atzori",
+      "A. Gijsberts",
+      "C. Castellini",
+      "B. Caputo",
+      "A.-G.M. Hager",
+      "S. Elsig",
+      "G. Giatsidis",
+      "F. Bassetto",
+      "H. M\u00fcller"
+    ],
+    "title": "Electromyography data for non-invasive naturally-controlled robotic hand prostheses",
+    "container": "Scientific Data",
+    "volume": "1",
+    "issue": "1",
+    "page": "140053",
+    "year": 2014,
+    "doi": "https://doi.org/10.1038/sdata.2014.53",
+    "url": ""
+  },
+  "atzori2016": {
+    "key": "atzori2016",
+    "type": "journal-article",
+    "authors": [
+      "M. Atzori",
+      "M. Cognolato",
+      "H. M\u00fcller"
+    ],
+    "title": "Deep Learning with Convolutional Neural Networks Applied to Electromyography Data: A Resource for the Classification of Movements for Prosthetic Hands",
+    "container": "Frontiers in Neurorobotics",
+    "volume": "10",
+    "issue": "",
+    "page": "",
+    "year": 2016,
+    "doi": "https://doi.org/10.3389/fnbot.2016.00009",
+    "url": ""
+  },
+  "geng2016": {
+    "key": "geng2016",
+    "type": "journal-article",
+    "authors": [
+      "W. Geng",
+      "Y. Du",
+      "W. Jin",
+      "W. Wei",
+      "Y. Hu",
+      "J. Li"
+    ],
+    "title": "Gesture recognition by instantaneous surface EMG images",
+    "container": "Scientific Reports",
+    "volume": "6",
+    "issue": "1",
+    "page": "36571",
+    "year": 2016,
+    "doi": "https://doi.org/10.1038/srep36571",
+    "url": ""
+  },
+  "hu2018": {
+    "key": "hu2018",
+    "type": "journal-article",
+    "authors": [
+      "Y. Hu",
+      "Y. Wong",
+      "W. Wei",
+      "Y. Du",
+      "M. Kankanhalli",
+      "W. Geng"
+    ],
+    "title": "A novel attention-based hybrid CNN-RNN architecture for sEMG-based gesture recognition",
+    "container": "PLOS ONE",
+    "volume": "13",
+    "issue": "10",
+    "page": "e0206049",
+    "year": 2018,
+    "doi": "https://doi.org/10.1371/journal.pone.0206049",
+    "url": ""
+  },
+  "tsinganos2019": {
+    "key": "tsinganos2019",
+    "type": "proceedings-article",
+    "authors": [
+      "P. Tsinganos",
+      "B. Cornelis",
+      "J. Cornelis",
+      "B. Jansen",
+      "A. Skodras"
+    ],
+    "title": "Improved Gesture Recognition Based on sEMG Signals and TCN",
+    "container": "ICASSP 2019 - 2019 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+    "volume": "",
+    "issue": "",
+    "page": "1169-1173",
+    "year": 2019,
+    "doi": "https://doi.org/10.1109/ICASSP.2019.8683239",
+    "url": ""
+  },
+  "zanghieri2020": {
+    "key": "zanghieri2020",
+    "type": "journal-article",
+    "authors": [
+      "M. Zanghieri",
+      "S. Benatti",
+      "A. Burrello",
+      "V. Kartsch",
+      "F. Conti",
+      "L. Benini"
+    ],
+    "title": "Robust Real-Time Embedded EMG Recognition Framework Using Temporal Convolutional Networks on a Multicore IoT Processor",
+    "container": "IEEE Transactions on Biomedical Circuits and Systems",
+    "volume": "14",
+    "issue": "2",
+    "page": "244-256",
+    "year": 2020,
+    "doi": "https://doi.org/10.1109/TBCAS.2019.2959160",
+    "url": ""
+  },
+  "farrell2007": {
+    "key": "farrell2007",
+    "type": "journal-article",
+    "authors": [
+      "T.R. Farrell",
+      "R.F. Weir"
+    ],
+    "title": "The Optimal Controller Delay for Myoelectric Prostheses",
+    "container": "IEEE Transactions on Neural Systems and Rehabilitation Engineering",
+    "volume": "15",
+    "issue": "1",
+    "page": "111-118",
+    "year": 2007,
+    "doi": "https://doi.org/10.1109/TNSRE.2007.891391",
+    "url": ""
+  },
+  "lakens2017": {
+    "key": "lakens2017",
+    "type": "journal-article",
+    "authors": [
+      "D. Lakens"
+    ],
+    "title": "Equivalence Tests",
+    "container": "Social Psychological and Personality Science",
+    "volume": "8",
+    "issue": "4",
+    "page": "355-362",
+    "year": 2017,
+    "doi": "https://doi.org/10.1177/1948550617697177",
+    "url": ""
+  },
+  "lai2018": {
+    "key": "lai2018",
+    "type": "preprint",
+    "authors": [
+      "L. Lai",
+      "N. Suda",
+      "V. Chandra"
+    ],
+    "title": "CMSIS-NN: Efficient Neural Network Kernels for Arm Cortex-M CPUs",
+    "container": "arXiv preprint arXiv:1801.06601",
+    "volume": "",
+    "issue": "",
+    "page": "",
+    "year": 2018,
+    "doi": "",
+    "url": "https://arxiv.org/abs/1801.06601"
+  },
+  "sabot2023": {
+    "key": "sabot2023",
+    "type": "preprint",
+    "authors": [
+      "A. Sabot",
+      "V. Natesh",
+      "H.T. Kung",
+      "W.-T. Ting"
+    ],
+    "title": "MEMA Runtime Framework: Minimizing External Memory Accesses for TinyML on Microcontrollers",
+    "container": "arXiv preprint arXiv:2304.05544",
+    "volume": "",
+    "issue": "",
+    "page": "",
+    "year": 2023,
+    "doi": "",
+    "url": "https://arxiv.org/abs/2304.05544"
+  },
+  "abushahla2025": {
+    "key": "abushahla2025",
+    "type": "preprint",
+    "authors": [
+      "H.A. Abushahla",
+      "D. Varam",
+      "A.J.N. Panopio",
+      "M.I. AlHajri"
+    ],
+    "title": "Neural Network Quantization for Microcontrollers: A Comprehensive Survey of Methods, Platforms, and Applications",
+    "container": "arXiv preprint arXiv:2508.15008",
+    "volume": "",
+    "issue": "",
+    "page": "",
+    "year": 2025,
+    "doi": "",
+    "url": "https://arxiv.org/abs/2508.15008"
+  },
+  "wang2025react": {
+    "key": "wang2025react",
+    "type": "preprint",
+    "authors": [
+      "R. Wang",
+      "X. Zhu",
+      "A. Chen",
+      "J. Xu",
+      "L. Winterbottom",
+      "D.M. Nilsen",
+      "J. Stein",
+      "M. Ciocarlie"
+    ],
+    "title": "ReactEMG: Stable, Low-Latency Intent Detection from sEMG via Masked Modeling",
+    "container": "arXiv preprint arXiv:2506.19815",
+    "volume": "",
+    "issue": "",
+    "page": "",
+    "year": 2025,
+    "doi": "",
+    "url": "https://arxiv.org/abs/2506.19815"
+  },
+  "wang2026stroke": {
+    "key": "wang2026stroke",
+    "type": "preprint",
+    "authors": [
+      "R. Wang",
+      "K. Lee",
+      "X. Zhu",
+      "L. Winterbottom",
+      "D.M. Nilsen",
+      "J. Stein",
+      "M. Ciocarlie"
+    ],
+    "title": "ReactEMG Stroke: Healthy-to-Stroke Few-shot Adaptation for sEMG-Based Intent Detection",
+    "container": "arXiv preprint arXiv:2601.22090",
+    "volume": "",
+    "issue": "",
+    "page": "",
+    "year": 2026,
+    "doi": "",
+    "url": "https://arxiv.org/abs/2601.22090"
+  },
+  "demsar2006": {
+    "key": "demsar2006",
+    "type": "journal-article",
+    "authors": [
+      "J. Dem\u0161ar"
+    ],
+    "title": "Statistical comparisons of classifiers over multiple data sets",
+    "container": "Journal of Machine Learning Research",
+    "volume": "7",
+    "issue": "",
+    "page": "1-30",
+    "year": 2006,
+    "doi": "",
+    "url": "https://jmlr.org/papers/v7/demsar06a.html"
+  },
+  "guerriero2026": {
+    "key": "guerriero2026",
+    "type": "journal-article",
+    "authors": [
+      "A. Guerriero",
+      "G.P. Rimoli",
+      "F. Palmieri",
+      "M. Ficco"
+    ],
+    "title": "On-device pruning and quantization for MCU-based TinyML: Model-level compression and system-level efficiency",
+    "container": "Internet of Things",
+    "volume": "41",
+    "issue": "",
+    "page": "102191",
+    "year": 2027,
+    "doi": "https://doi.org/10.1016/j.iot.2026.102191",
+    "url": ""
+  },
+  "zhang2025": {
+    "key": "zhang2025",
+    "type": "journal-article",
+    "authors": [
+      "M. Zhang",
+      "L. Qu",
+      "W. Wu",
+      "G. Han",
+      "W. Zhu"
+    ],
+    "title": "sEMG-Based Gesture Recognition Using Sigimg-GADF-MTF and Multi-Stream Convolutional Neural Network",
+    "container": "Sensors",
+    "volume": "25",
+    "issue": "11",
+    "page": "3506",
+    "year": 2025,
+    "doi": "https://doi.org/10.3390/s25113506",
+    "url": ""
+  },
+  "wei2026": {
+    "key": "wei2026",
+    "type": "journal-article",
+    "authors": [
+      "X. Wei",
+      "Z. Li",
+      "X. Wei",
+      "W. Zou",
+      "S. Jamid",
+      "T. Zhou",
+      "P. Wang",
+      "H. Wang"
+    ],
+    "title": "Clinical and neurophysiological effects of rTMS combined with soft robotic glove training on upper-limb recovery after subacute stroke: a three-arm randomized controlled trial",
+    "container": "Journal of NeuroEngineering and Rehabilitation",
+    "volume": "23",
+    "issue": "1",
+    "page": "325",
+    "year": 2026,
+    "doi": "https://doi.org/10.1186/s12984-026-02126-z",
+    "url": ""
+  }
+}

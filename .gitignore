@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+results/checkpoints/
+originals/
+preview/
+*.mat
+*.zip
+.DS_Store
