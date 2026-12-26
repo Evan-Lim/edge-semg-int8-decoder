@@ -638,6 +638,30 @@ def patch_footnotes_in_docx(docx_path: str):
     shutil.move(tmp_path, docx_path)
 
 
+def clean_core_metadata(docx_path: str, blinded: bool = False):
+    """Sanitize leftover template core.xml metadata (author/subject/template creator)."""
+    tmp_path = docx_path + ".meta.tmp"
+    CP = "http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
+    DC = "http://purl.org/dc/elements/1.1/"
+    with zipfile.ZipFile(docx_path, "r") as zin, zipfile.ZipFile(tmp_path, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename == "docProps/core.xml":
+                root = etree.fromstring(data)
+                for tag, val in [
+                    (f"{{{DC}}}title", "Hardware-Aware Quantized Convolutional Surface Electromyography Decoder with Byte-Level Storage Audit and Microcontroller Roofline Bounds"),
+                    (f"{{{DC}}}subject", "Surface Electromyography, Edge Artificial Intelligence, Integer Quantization"),
+                    (f"{{{DC}}}creator", "Anonymous" if blinded else "Evan Lim Hong Yan"),
+                    (f"{{{CP}}}lastModifiedBy", "Anonymous" if blinded else "Evan Lim Hong Yan"),
+                ]:
+                    el = root.find(tag)
+                    if el is not None:
+                        el.text = val
+                data = etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True)
+            zout.writestr(item, data)
+    shutil.move(tmp_path, docx_path)
+
+
 def create_blinded_copy(src_path: str, dst_path: str):
     """Produce a double-blind peer-review copy redacting author name, email, and personal repository URL."""
     with zipfile.ZipFile(src_path, "r") as zin, zipfile.ZipFile(dst_path, "w", zipfile.ZIP_DEFLATED) as zout:
@@ -669,6 +693,7 @@ def create_blinded_copy(src_path: str, dst_path: str):
                         rel.attrib["Target"] = "https://example.org/blinded-review"
                 data = etree.tostring(root, encoding="UTF-8", xml_declaration=True, standalone=True)
             zout.writestr(item, data)
+    clean_core_metadata(dst_path, blinded=True)
 
 
 def build_manuscript():
@@ -806,8 +831,9 @@ def build_manuscript():
         "Instead, we establish a reproducible pre-hardware software contract for low-cost rehabilitation by "
         "characterizing the accuracy, byte-level storage footprint, and per-layer microcontroller Roofline "
         "latency of a fully INT8-quantized 1D-CNN across all 27 intact subjects of Ninapro DB1. Throughout this "
-        "manuscript, all kilobyte and megabyte figures follow the binary convention where 1 KB equals 1,024 bytes. "
-        "The primary contributions of this work are fourfold."
+        "manuscript, all kilobyte (KB) and megabyte (MB) storage figures follow binary units (KiB and MiB, where "
+        "1 KB equals 1,024 bytes), and integer compute counts are reported in million integer operations (MOPs, "
+        "with 1 MAC equal to 2 OPs). The primary contributions of this work are fourfold."
     )
 
     add_body(
@@ -840,9 +866,10 @@ def build_manuscript():
         doc,
         "Fourth, we formulate a per-layer effective INT8 Roofline model calibrated to published CMSIS-NN "
         f"hardware measurements {ct.cite('lai2018')} for Cortex-M7 with conservative platform-specific "
-        "efficiencies across five additional microcontrollers (ARM Cortex-M4F, Cortex-M7 H743, ESP32, and "
-        "ESP32-S3), bounding inference latency to 0.72 ms to 7.96 ms and energy to 0.12 mJ to 0.67 mJ well "
-        f"within a 200 ms closed-loop rehabilitation control budget {ct.cite('farrell2007')}."
+        "efficiencies across five additional microcontroller platforms (nRF52840 Cortex-M4F, STM32L476RG "
+        "Cortex-M4F, STM32H743 Cortex-M7, ESP32, and ESP32-S3), bounding inference latency to 0.72 ms to "
+        "7.96 ms and energy to 0.12 mJ to 0.67 mJ well within an average-case 200 ms closed-loop rehabilitation "
+        f"control budget {ct.cite('farrell2007')}."
     )
 
     add_wide_figure(
@@ -907,13 +934,13 @@ def build_manuscript():
         [f"Tsinganos et al. (2019) {ct.cite('tsinganos2019')}", "DB1 (27 subj., 53 cls)", "Within-subj. rep. split", "TCN (85k params)", "Desktop GPU", "89.8% acc."],
         [f"Zanghieri et al. (2020) {ct.cite('zanghieri2020')}", "DB6 (10 subj., 8 cls)", "Inter-session rep. split", "TEMPONet TCN (INT8)", "GAP8 MCU", "61.0% INT8, 0.24 mJ"],
         [f"Burrello et al. (2022) {ct.cite('burrello2022')}", "DB6 (10 subj., 8 cls)", "Inter-session rep. split", "Bioformers (94 KB INT8)", "GAP8 MCU", "65.7%, 2.72 ms"],
-        [f"Lu et al. (2023) {ct.cite('lu2023')}", "DB5 (10 subj., 18-cls sub.)", "Within-subj. rep. split", "EffiE lightweight CNN", "Edge device", "Real-time compact CNN"],
+        [f"Lu et al. (2023) {ct.cite('lu2023')}", "DB5 (10 subj., 18-class subset)", "Within-subj. rep. split", "EffiE lightweight CNN", "Edge device", "Real-time compact CNN"],
         [f"Benitez et al. (2025) {ct.cite('benitez2025')}", "DB2/DB3 finger cls.", "Within-subj. split", "Lightweight 1D/2D CNN", "Embedded MCU", "Edge finger decoding"],
         [f"Marbán Salgado et al. {ct.cite('marban2025')}", "Custom 1-ch (6 cls)", "Within-subj. split", "Bare-metal C ANN", "ESP32 (LX6)", "93.1%, 0.17 ms"],
-        [f"Gómez Izquierdo et al. {ct.cite('gomez2026')}", "Wrist reg. (5 subj.)", "Within-subj. continuous", "TinyML CNN (29.2 KB)", "Cortex-M7", "R^2^ = 0.92 (isol.), 4.0 ms"],
+        [f"Gómez Izquierdo et al. {ct.cite('gomez2026')}", "Wrist reg. (5 subj.)", "Within-subj. continuous", "TinyML CNN (29.2 KB)", "Cortex-M7", "R^2^ = 0.92 (isolated wrist), 4.0 ms"],
         [f"Barrett and Hartley (Preprint) {ct.cite('barrett2026')}", "DB2 (40 subj., 7 cls)", "Leak-safe rep. split", "DS-CNN (27.5 KB INT8)", "Analytical", "75.2% win / 94.0% exec"],
         [f"Fasulo et al. (2026) {ct.cite('fasulo2026')}", "DB5/DB8/UCI-EMG", "Pretrain + fine-tune", "TinyMyo (3.6 MB Transf.)", "GAP9 MCU", "88.0 to 97.6%, 44.9 mJ"],
-        ["This Work (Full QAT)", "DB1 Ex. B (27 subj., 5)", "Leak-safe rep. + 5-CV", "1D-CNN (42.5 KB raw)", "6 MCU Roofline", f"{pct1(exp2['CNN_Static_QAT']['bal_acc_mean'])} win / {pct1(exp2['CNN_Static_QAT']['per_exec_bal_acc_mean'])} exec"],
+        ["This Work (Full QAT)", "DB1 Ex. B (27 subj., 5 cls)", "Leak-safe rep. + 5-CV", "1D-CNN (42.5 KB raw)", "6 MCU Roofline", f"{pct1(exp2['CNN_Static_QAT']['bal_acc_mean'])} win / {pct1(exp2['CNN_Static_QAT']['per_exec_bal_acc_mean'])} exec"],
     ]
     add_wide_table_band(
         doc,
@@ -924,7 +951,7 @@ def build_manuscript():
         [1.40, 1.05, 1.02, 1.23, 0.85, 1.20],
         align_left_cols=(0, 1, 2, 3),
         font_size=7.0,
-        footnote="The Ninapro DB1 CNN baselines summarized in Table 1 use within-subject repetition splits rather than zero-shot leave-one-subject-out testing. Preprint entries are explicitly marked.",
+        footnote="Listed studies span heterogeneous datasets, class counts, tasks, and evaluation protocols and are shown for contextual positioning rather than direct ranking. The Ninapro DB1 CNN baselines summarized in Table 1 use within-subject repetition splits rather than zero-shot leave-one-subject-out testing. Preprint entries are explicitly marked.",
     )
 
     add_heading2(doc, "Model Compression and Microcontroller Deployment")
@@ -994,11 +1021,14 @@ def build_manuscript():
         "Second, DB1 records forearm hand and wrist musculature rather than proximal shoulder-elbow reaching "
         "trajectories. We therefore mapped our five-class decoder strictly onto five distal primitives recorded "
         "within a single uninterrupted Exercise B session (file suffix E2 across all 27 subjects). In Ninapro "
-        "DB1 MATLAB files, each exercise resets *restimulus* to 1-based local indices (1 through 12 in E1, 1 "
-        "through 17 in E2, and 1 through 23 in E3), which was verified across all 27 files before training. "
-        "Table 2 lists both the local E2 *restimulus* ID and the corresponding global DB1 movement index "
-        "(offset by 12 from Exercise A) alongside the official movement description. Across all 27 subjects, "
-        f"this five-class selection yielded {res['total_windows_e2']:,} total 200 ms windows (mean "
+        "DB1 MATLAB files, Rest is encoded as 0 while active movements use exercise-local 1-based indices "
+        "(1 through 12 in E1, 1 through 17 in E2, and 1 through 23 in E3), which was verified across all 27 "
+        "files prior to modeling. No additional digital bandpass or notch filtering was applied to the 100 Hz "
+        "DB1 amplitude envelopes in our 27-subject experiments, leaving strictly fold-internal per-channel "
+        "z-score standardization as the sole preprocessing transform. Table 2 lists both the local E2 "
+        "*restimulus* ID and the corresponding global DB1 movement index (offset by 12 from Exercise A) "
+        f"alongside the official movement description {ct.cite('atzori2014')}. Across all 27 subjects, this "
+        f"five-class selection yielded {res['total_windows_e2']:,} total 200 ms windows (mean "
         f"{res['mean_windows_per_subject']:.1f} windows per subject)."
     )
 
@@ -1034,15 +1064,18 @@ def build_manuscript():
     add_body(
         doc,
         "To eliminate overlapping-window and global normalization leakage, every recording was segmented into "
-        "contiguous repetition blocks prior to sliding-window extraction. Each active repetition (gesture *g*, "
-        "repetition *r* in 1 through 10) was paired with its immediately preceding pure-rest interval (trimmed by "
-        "100 ms from the preceding movement offset and capped at 2.0 s to preserve a realistic Rest proportion "
-        "while guaranteeing zero sample overlap across repetitions). Partitioning was executed strictly at the "
-        "repetition index level before generating 200 ms windows (20 samples at 100 Hz) with a 50 ms hop "
-        "(5 samples). Per-channel z-score normalization parameters (mean and standard deviation across time "
-        "for each of the 10 channels) were fit exclusively on the training partition and applied unchanged to "
-        "the held-out test partition. Proper axis transposition also fixed a reshape flaw in the original "
-        "prototype that previously mixed channel and temporal dimensions during scaling.",
+        "contiguous repetition blocks prior to sliding-window extraction. Because *rerepetition* equals 0 during "
+        "all Rest intervals in DB1, each contiguous active repetition (gesture *g*, repetition *r* in 1 through "
+        "10) was paired 1-to-1 with its immediately preceding pure-rest interval (*restimulus* = 0), trimmed by "
+        "10 samples (100 ms) after the prior movement offset to prevent relaxation bleed and capped at the final "
+        "200 samples (2.0 s) directly preceding gesture onset. That paired rest block inherits repetition index "
+        "*r*, guaranteeing both a realistic Rest class share and zero sample overlap across repetitions. "
+        "Partitioning was executed strictly at the repetition index level before generating 200 ms windows "
+        "(20 samples at 100 Hz) with a 50 ms hop (5 samples). Per-channel z-score normalization parameters "
+        "(mean and standard deviation across time for each of the 10 channels) were fit exclusively on the "
+        "training partition and applied unchanged to the held-out test partition. Proper axis transposition also "
+        "fixed a reshape flaw in the original prototype that previously mixed channel and temporal dimensions "
+        "during scaling.",
         indent=False,
     )
 
@@ -1052,7 +1085,9 @@ def build_manuscript():
         "is a chronological extrapolation split training on early repetitions 1 through 7 and testing on unseen "
         "late repetitions 8 through 10, mirroring practical calibration followed by within-session drift. The "
         "secondary protocol is five-fold repetition-grouped cross-validation holding out consecutive pairs "
-        "({1, 2}, {3, 4}, {5, 6}, {7, 8}, and {9, 10}) in turn across all 27 subjects. The tertiary protocol is "
+        "({1, 2}, {3, 4}, {5, 6}, {7, 8}, and {9, 10}) in turn while training on the remaining eight repetitions "
+        "and refitting per-channel normalization strictly inside each fold's training set, with all architecture "
+        "and optimizer hyperparameters fixed a priori without test-fold tuning. The tertiary protocol is "
         "27-fold leave-one-subject-out (LOSO) cross-validation evaluating transfer from 26 pooled source "
         "subjects onto an unseen target subject (tested strictly on repetitions 8 through 10) under three "
         "regimes, specifically zero-shot transfer using unsupervised target-channel z-scoring with zero target "
@@ -1094,8 +1129,9 @@ def build_manuscript():
     add_body(
         doc,
         "Four precision variants of the identical architecture were trained and benchmarked per subject. "
-        "Variant 1 is the FP32 baseline. Variant 2 reproduces the original dynamic quantization call targeting "
-        "Linear and Conv1d modules in PyTorch (fbgemm backend), which silently skips Conv1d weights. Variant 3 "
+        "Variant 1 is the FP32 baseline. Variant 2 reproduces the original PyTorch dynamic quantization call "
+        "(fbgemm backend), where both Linear and Conv1d modules were explicitly requested, yet PyTorch silently "
+        "left all Conv1d weights in FP32 while converting only Linear layers to INT8. Variant 3 "
         "performs full static INT8 PTQ by folding BatchNorm1d parameters algebraically into each preceding "
         "Conv1d layer, inserting quantization stubs, calibrating activation histograms strictly on training-fold "
         "windows, and converting all convolutional and dense layers to INT8 weights and activations with "
@@ -1269,19 +1305,22 @@ def build_manuscript():
         "Every inferential test treated the participant (*N* = 27) rather than individual overlapping windows as "
         "the independent experimental unit to prevent pseudoreplication. Four complementary metrics were "
         "computed per subject, namely per-window balanced accuracy (macro recall across all five classes), "
-        "per-execution balanced accuracy (majority vote across each contiguous repetition), Active Macro-F1 "
-        "(macro F1 restricted to the four active gestures excluding Rest), and Rest false-activation rate "
-        "(proportion of Rest windows misclassified into any active gesture). Group summaries report mean, "
-        "standard deviation, and 95% bias-corrected and accelerated (BCa) bootstrap confidence intervals using "
-        "10,000 resamples.",
+        "per-execution balanced accuracy (majority vote across identical contiguous active and coupled-rest "
+        "segment blocks for every model), Active Macro-F1 (macro F1 restricted to the four active gestures "
+        "excluding Rest), and Rest false-activation rate (Rest FAR, the proportion of Rest windows "
+        "misclassified into any active gesture). Group summaries report mean, standard deviation, and two-sided "
+        "95% bias-corrected and accelerated (BCa) bootstrap confidence intervals computed by resampling the "
+        "27 independent subject-level scores 10,000 times. For five-fold repetition-grouped cross-validation, "
+        "the five fold scores were averaged within each subject first to form one independent score per "
+        "participant (*N* = 27) prior to computing group intervals and paired equivalence tests.",
         indent=False,
     )
 
     add_body(
         doc,
-        "Following Demšar's non-parametric benchmarking methodology, all six decoders were compared across "
-        f"*N* = 27 subjects using the Friedman test with Iman-Davenport *F*~F~ adjustment {ct.cite('demsar2006')}, "
-        "followed by Holm-Bonferroni corrected pairwise Wilcoxon signed-rank tests with matched-pairs "
+        "Following Demšar's non-parametric benchmarking methodology, all six decoders were compared under the "
+        "chronological protocol across *N* = 27 subjects using the Friedman test with Iman-Davenport *F*~F~ "
+        f"adjustment {ct.cite('demsar2006')}, followed by Holm-Bonferroni corrected pairwise Wilcoxon "
         "rank-biserial effect sizes *r* (Nemenyi critical difference CD = 1.451 for *k* = 6 models at "
         "\u03B1 = 0.05). Because a non-significant difference test cannot establish practical equivalence, "
         "paired comparisons of quantized models against FP32 were supplemented with Two One-Sided Tests (TOST) "
@@ -1301,8 +1340,8 @@ def build_manuscript():
 
     add_body(
         doc,
-        "Re-executing the original prototype pipeline on S1 Exercise A (active finger movements 1 through 5 "
-        "without Rest, 300 ms windows, 50 ms step) reproduced the exact 3,496-window corpus (2,796 training and "
+        "Re-executing the original prototype pipeline on S1 Exercise A (active finger movements *restimulus* 1 "
+        "through 5 without Rest, 300 ms windows, 50 ms step) reproduced the exact 3,496-window corpus (2,796 "
         f"700 validation frames) and yielded {pct(exp1['leaked_raw_acc'])} raw validation accuracy "
         f"({pct(exp1['leaked_bal_acc'])} balanced accuracy) under a fixed deterministic seed. The 1.29 "
         "percentage-point offset relative to the 97.00% peak-epoch figure reported in the earlier prototype "
@@ -1362,11 +1401,16 @@ def build_manuscript():
         "(20.85%). Direct state-dictionary dtype inspection confirmed that all three Conv1d weight tensors "
         "remained in torch.float32 while only classifier Linear layers converted to qint8. By contrast, "
         "BatchNorm-folded full static INT8 PTQ and QAT converted every Conv1d and Linear tensor to INT8, "
-        f"shrinking the serialized artifact to {audit['pth_static_kb']:.2f} KB ({audit['compression_pth_static']:.2f}x "
-        f"compression, 67.44% reduction) and the raw binary Flash weight, INT32 bias, and scale payload to "
-        f"{audit['raw_static_kb']:.2f} KB ({audit['compression_raw_static']:.2f}x raw compression, or "
-        f"approximately {audit['tflm_static_int8_est_kb']:.1f} KB inside a TFLite Micro FlatBuffer). "
-        "Figure 2 visualizes both the accuracy-versus-storage Pareto frontier and the exact byte-level "
+        f"shrinking the measured PyTorch serialized artifact to {audit['pth_static_kb']:.2f} KB "
+        f"({audit['compression_pth_static']:.2f}x compression, 67.44% reduction). Summing exact raw INT8 "
+        "components analytically (40,832 bytes of INT8 weights, 1,172 bytes of INT32 biases, 1,465 bytes of "
+        "per-channel scales and zero-points across 293 output channels, and 48 bytes of activation quantization "
+        f"parameters) yields 43,517 bytes ({audit['raw_static_kb']:.2f} KB raw parameter payload, "
+        f"{audit['compression_raw_static']:.2f}x raw compression). Adding an estimated 4.5 KB FlatBuffer schema "
+        f"overhead gives a pre-hardware TFLite Micro FlatBuffer projection of approximately "
+        f"{audit['tflm_static_int8_est_kb']:.1f} KB, which is distinct from both the PyTorch container and a "
+        "compiled firmware binary because no TFLite Micro image was built or flashed in this software-layer "
+        "study. Figure 2 visualizes both the accuracy-versus-storage Pareto frontier and the exact byte-level "
         "decomposition across storage tiers."
     )
 
@@ -1413,8 +1457,8 @@ def build_manuscript():
 
     add_body(
         doc,
-        "Full INT8 QAT eliminated this clipping instability completely. On Subject S9, QAT recovered to 89.27% "
-        "(+0.64 percentage points above FP32). Across all 27 subjects, full INT8 QAT reached "
+        "Full INT8 QAT avoided the observed Subject S9 clipping collapse under this setup, recovering to "
+        "89.27% (+0.64 percentage points above FP32). Across all 27 subjects, full INT8 QAT reached "
         f"{pct(exp2['CNN_Static_QAT']['bal_acc_mean'])} +/- {pct(exp2['CNN_Static_QAT']['bal_acc_sd'])} "
         f"(95% BCa CI [{pct(exp2['CNN_Static_QAT']['bal_acc_ci95'][0])}, "
         f"{pct(exp2['CNN_Static_QAT']['bal_acc_ci95'][1])}]) per-window balanced accuracy, "
@@ -1461,20 +1505,25 @@ def build_manuscript():
         [1.15, 1.00, 1.45, 0.65, 0.60, 0.55, 0.85, 0.50],
         align_left_cols=(0,),
         font_size=6.8,
-        footnote="1 KB equals 1,024 bytes. All 1D-CNN variants execute 224,832 MACs (0.450 MFLOPs) per 200 ms window with 1.69 KB peak activation SRAM (13.7 KB to 29.7 KB TFLM arena). LDA and Random Forest sizes are measured directly via pickle serialization (255 FP32 params and 52,344 tree nodes on S1). Average ranks are computed on chronological per-window balanced accuracy (Friedman \u03C7^2^ = 38.79, p = 2.61e-7, Nemenyi CD = 1.451). Dynamic INT8 omits 5-fold CV because Conv1d stays FP32 and matched FP32 within 0.01 percentage points chronologically.",
+        footnote="1 KB equals 1,024 bytes. All 1D-CNN variants execute 224,832 MACs (0.450 MOPs) per 200 ms window with 1.69 KB analytical peak live activation plus partial im2col scratch SRAM (13.7 KB to 29.7 KB projected TFLM arena). LDA and Random Forest sizes are measured directly via pickle serialization (255 FP32 params and 52,344 tree nodes on S1). Per-execution balanced accuracy uses identical contiguous active and coupled-rest segment blocks across all models. Average ranks and Friedman testing (\u03C7^2^ = 38.79, p = 2.61e-7, Nemenyi CD = 1.451) are computed on chronological per-window balanced accuracy. Dynamic INT8 omits 5-fold CV because Conv1d stays FP32 and matched FP32 within 0.01 percentage points chronologically.",
     )
 
     add_body(
         doc,
-        f"Across all six decoders, the Friedman test indicated highly significant omnibus differences "
-        f"(\u03C7^2^ = {st['friedman_chi2']:.2f}, *p* < 0.0001, Iman-Davenport *F*~F~ = {st['iman_davenport_ff']:.2f}, "
-        "*p* < 0.0001). Holm-Bonferroni pairwise Wilcoxon tests confirmed that every 1D-CNN variant and Random "
-        "Forest significantly outperformed LDA (Holm-adjusted *p* < 0.05, with full INT8 QAT exceeding LDA by "
-        "+3.13 percentage points, adjusted *p* = 0.0018, rank-biserial *r* = +0.788). Conversely, full INT8 QAT "
-        "(average rank 3.04) and the 200-tree Random Forest baseline (average rank 2.93) were statistically "
-        "indistinguishable (Holm-adjusted *p* = 1.00, *r* = -0.085, rank gap 0.11 << Nemenyi CD 1.451). Notably, "
-        f"LDA attained the lowest Rest false-activation rate ({pct(exp2['LDA']['rest_far_mean'])}) at the expense "
-        "of lower active gesture sensitivity, whereas the 200-tree Random Forest required 6.95 MB serialized "
+        f"Across all six decoders under the chronological protocol, the Friedman test indicated highly "
+        f"significant omnibus differences (\u03C7^2^ = {st['friedman_chi2']:.2f}, *p* < 0.0001, Iman-Davenport "
+        f"*F*~F~ = {st['iman_davenport_ff']:.2f}, *p* < 0.0001). Holm-Bonferroni pairwise Wilcoxon tests "
+        "confirmed that every 1D-CNN variant and Random Forest significantly outperformed LDA on per-window "
+        "balanced accuracy (Holm-adjusted *p* < 0.05, with full INT8 QAT exceeding LDA by +3.13 percentage "
+        "points, adjusted *p* = 0.0018, rank-biserial *r* = +0.788). Conversely, full INT8 QAT (average rank "
+        "3.04) and the 200-tree Random Forest baseline (average rank 2.93) were statistically indistinguishable "
+        "(Holm-adjusted *p* = 1.00, *r* = -0.085, rank gap 0.11 << Nemenyi CD 1.451). Under identical "
+        "per-execution majority voting across contiguous active and coupled-rest segment blocks, LDA achieved "
+        f"slightly higher per-execution balanced accuracy ({pct(exp2['LDA']['per_exec_bal_acc_mean'])}) than "
+        f"INT8 QAT ({pct(exp2['CNN_Static_QAT']['per_exec_bal_acc_mean'])}) because its linear decision "
+        f"boundary produces substantially fewer false triggers during Rest ({pct(exp2['LDA']['rest_far_mean'])} "
+        "Rest FAR) and low window-to-window variance across multi-second segments, despite lagging the CNN on "
+        "instantaneous active decoding. Meanwhile, the 200-tree Random Forest required 6.95 MB serialized "
         "(1.80 MB raw tree arrays across 52,344 nodes on S1), exceeding the entire Flash capacity of typical "
         "Cortex-M microcontrollers. Measured host desktop CPU latency was "
         f"{hlat['CNN_FP32']:.2f} ms for FP32 and {hlat['CNN_Static_QAT']:.2f} ms for INT8 QAT, confirming that "
@@ -1545,7 +1594,7 @@ def build_manuscript():
     )
     add_academic_table(
         doc,
-        ["Adaptation Regime", "Win. Bal. Acc.", "95% BCa CI", "Exec. Acc."],
+        ["Adaptation Regime", "Win. Bal. Acc.", "95% BCa CI", "Exec. Bal. Acc."],
         [
             ["Zero-shot (unsup. norm)", f"{exp5['zero_shot_bal_mean']*100:.2f} +/- {exp5['zero_shot_bal_sd']*100:.2f}%", f"[{exp5['zero_shot_bal_ci95'][0]*100:.1f}, {exp5['zero_shot_bal_ci95'][1]*100:.1f}]", pct(exp5["zero_shot_exec_mean"])],
             ["1-rep fine-tune (\u22485 s/cls)", f"{exp5['one_rep_bal_mean']*100:.2f} +/- {exp5['one_rep_bal_sd']*100:.2f}%", f"[{exp5['one_rep_bal_ci95'][0]*100:.1f}, {exp5['one_rep_bal_ci95'][1]*100:.1f}]", pct(exp5["one_rep_exec_mean"])],
@@ -1563,56 +1612,64 @@ def build_manuscript():
     add_body(
         doc,
         f"For a 200 ms window (*W* = 20), the BatchNorm-folded INT8 1D-CNN requires exactly "
-        f"{rf20['total_macs']:,} MACs ({rf20['total_ops']:,} integer OPs, or {rf20['total_mflops']:.3f} MFLOPs). "
+        f"{rf20['total_macs']:,} MACs ({rf20['total_ops']:,} integer OPs, or {rf20['total_mflops']:.3f} MOPs). "
         "Convolutional blocks dominate computation, with Conv1d~1~ requiring 32,000 MACs (arithmetic intensity "
         "23.12 OPs per byte), Conv1d~2~ requiring 61,440 MACs (15.87 OPs per byte), and Conv1d~3~ requiring "
         "122,880 MACs (9.16 OPs per byte). By contrast, Linear~1~ (8,192 MACs, 1.90 OPs per byte) and Linear~2~ "
         "(320 MACs, 1.56 OPs per byte) contribute only 3.79% of total operations yet sit near memory-bandwidth "
-        "ceilings. Peak live activation plus CMSIS-NN partial im2col scratch SRAM occurs at Conv1d~3~ and totals "
-        f"just {rf20['peak_activation_sram_bytes']:,} bytes (1.69 KB), yielding a conservative TFLM tensor arena "
-        f"of {rf20['tflm_minimal_arena_kb']:.1f} KB (minimal MicroMutableOpResolver) to "
-        f"{rf20['tflm_standard_arena_kb']:.1f} KB (standard runtime overhead), comfortably inside even the "
-        "128 KB SRAM of an entry-level STM32L476RG.",
+        "ceilings. Under a standard CMSIS-NN deployment mapping where 1D convolutions execute via height-1 2D "
+        "kernels (arm_convolve_1xN) with two-column q15 partial im2col buffers, analytical peak live activation "
+        f"plus scratch SRAM occurs at Conv1d~3~ and totals {rf20['peak_activation_sram_bytes']:,} bytes "
+        "(1.69 KB). Adding projected TFLM interpreter and tensor-alignment overhead yields an estimated tensor "
+        f"arena of {rf20['tflm_minimal_arena_kb']:.1f} KB (minimal MicroMutableOpResolver) to "
+        f"{rf20['tflm_standard_arena_kb']:.1f} KB (standard runtime overhead), fitting comfortably within the "
+        "128 KB SRAM of an entry-level STM32L476RG as a pre-hardware projection.",
         indent=False,
     )
 
     add_body(
         doc,
-        "Table 6 presents explicit platform efficiency assumptions, active power ratings, per-layer Roofline "
-        "latency, per-inference energy, and 10 ms MFLOP ceilings across six wearable microcontrollers, alongside "
-        f"comparative latency for the original 300 ms window ({rf30['total_macs']:,} MACs, "
-        f"{rf30['total_mflops']:.3f} MFLOPs). On the Lai-calibrated 216 MHz ARM Cortex-M7 (STM32F746/767), "
-        f"projected 200 ms-window inference takes {rf20['mcus'][3]['pred_latency_ms']:.2f} ms and consumes "
-        f"{rf20['mcus'][3]['pred_energy_mj']:.3f} mJ. Even an ultra-low-power 64 MHz Cortex-M4F (nRF52840) "
-        f"completes inference in {rf20['mcus'][0]['pred_latency_ms']:.2f} ms at just "
+        "Table 6 presents explicit platform efficiency assumptions, datasheet active power ratings, per-layer "
+        "Roofline latency, per-inference energy, and 10 ms sustainable integer-operation ceilings (MOPs) across "
+        "six wearable microcontrollers, alongside comparative latency for the original 300 ms window "
+        f"({rf30['total_macs']:,} MACs, {rf30['total_mflops']:.3f} MOPs). On the Lai-calibrated 216 MHz ARM "
+        f"Cortex-M7 (STM32F746/767), projected 200 ms-window inference takes {rf20['mcus'][3]['pred_latency_ms']:.2f} ms "
+        f"and consumes {rf20['mcus'][3]['pred_energy_mj']:.3f} mJ. Even an ultra-low-power 64 MHz Cortex-M4F "
+        f"(nRF52840) completes inference in {rf20['mcus'][0]['pred_latency_ms']:.2f} ms at just "
         f"{rf20['mcus'][0]['pred_energy_mj']:.3f} mJ. On the 128-bit PIE SIMD ESP32-S3, latency drops to "
         f"{rf20['mcus'][5]['pred_latency_ms']:.2f} ms ({rf20['mcus'][5]['pred_energy_mj']:.3f} mJ), and the "
         "per-layer Roofline identifies that both Linear~1~ and Linear~2~ cross below the 3.00 OPs per byte "
         "ridge point and become memory-bandwidth bound, as shown in Figure 4(a). Figure 4(b) maps all six "
-        "targets into the 200 ms closed-loop rehabilitation budget (100 ms average onset lag for a 200 ms "
-        "window, 2 ms preprocessing, projected INT8 inference, and a 65 ms literature midpoint allocation for "
-        "tendon actuation), preserving 25.0 ms to 32.3 ms of real-time scheduling margin on every platform."
+        "targets into an average-case 200 ms closed-loop rehabilitation budget (100 ms average onset lag for a "
+        "200 ms window at 50 ms hop, 2 ms preprocessing, projected INT8 inference, and a 65 ms literature "
+        "midpoint allocation for tendon actuation), preserving 25.0 ms to 32.3 ms of average scheduling margin. "
+        "In the worst case where voluntary contraction begins immediately after a window boundary, full-window "
+        "fill lag approaches 200 ms prior to classification (yielding approximately 266 ms to 275 ms total "
+        "loop delay including 65 ms actuation), which remains below the 300 ms perceptual ceiling "
+        f"{ct.cite('farrell2007')} and can be tightened further via 150 ms windows or early-onset confidence "
+        "thresholding in firmware."
     )
 
     t6_headers = [
         "Target MCU Platform",
         "Clock / SRAM",
-        "Assumed MACs/cyc",
+        "MACs/cyc",
         "Eff. MOPS",
         "BW (MB/s)",
         "P~active~ (mW)",
         "Lat. W=20 (ms)",
         "Lat. W=30 (ms)",
         "Energy W=20 (mJ)",
-        "Max MFLOPs (10 ms)",
+        "Max MOPs (10 ms)",
     ]
     t6_rows = []
     for idx_m, (m20, m30) in enumerate(zip(rf20["mcus"], rf30["mcus"])):
         mac_str = f"{m20['eff_macs_per_cyc']:.3f}*" if idx_m == 3 else f"{m20['eff_macs_per_cyc']:.2f}"
         bound_tag = " (2M)" if m20["mem_bound_layers"] > 0 else ""
+        sram_str = f"{m20['sram_kb']:,} KB"
         t6_rows.append([
             m20["platform"],
-            f"{int(m20['clock_mhz'])} MHz / {m20['sram_kb']} KB",
+            f"{int(m20['clock_mhz'])} MHz / {sram_str}",
             mac_str,
             f"{m20['eff_mops']:.1f}",
             f"{m20['bw_mb_s']:.1f}",
@@ -1625,13 +1682,13 @@ def build_manuscript():
     add_wide_table_band(
         doc,
         6,
-        "Per-layer effective INT8 Roofline parameters, latency, energy, and compute-ceiling projections across six wearable microcontrollers.",
+        "Per-layer effective INT8 Roofline parameters, latency, energy, and 10 ms integer-operation ceilings across six wearable microcontrollers.",
         t6_headers,
         t6_rows,
-        [1.36, 0.80, 0.56, 0.52, 0.50, 0.50, 0.68, 0.58, 0.62, 0.63],
+        [1.36, 0.82, 0.54, 0.52, 0.50, 0.50, 0.68, 0.58, 0.62, 0.63],
         align_left_cols=(0,),
         font_size=6.6,
-        footnote="Asterisk (*) marks the 0.593 MACs per cycle efficiency directly calibrated to Lai et al. (2018) on STM32F746ZG. Remaining cores use conservative platform-specific efficiency estimates. Energy E~inf~ = P~active~ L~inf~ is computed from unrounded latency values (for Cortex-M7, 150 mW times 1.835 ms equals 0.275 mJ). Tag (2M) denotes that Linear~1~ and Linear~2~ are memory-bandwidth bound on ESP32-S3. Raw INT8 Flash footprint is 42.5 KB (47.0 KB TFLM estimate) on all platforms.",
+        footnote="Asterisk (*) marks the 0.593 MACs per cycle efficiency calibrated directly to Lai et al. (2018) on STM32F746ZG. Remaining MACs per cycle, streaming bandwidths, and typical active powers are conservative pre-hardware datasheet and architecture estimates (no physical firmware image was compiled or flashed). Energy E~inf~ = P~active~ L~inf~ is computed from unrounded latency (for Cortex-M7, 150 mW times 1.835 ms equals 0.275 mJ). Tag (2M) denotes memory-bound Linear~1~ and Linear~2~ on ESP32-S3. Analytical raw INT8 payload is 42.5 KB (47.0 KB projected TFLM FlatBuffer).",
     )
 
     add_wide_figure(
@@ -1753,7 +1810,7 @@ def build_manuscript():
         indent=False,
     )
 
-    add_ref_head(doc, "Conflict of Interests")
+    add_ref_head(doc, "Conflict of Interest")
     add_body(
         doc,
         "The author declares no conflict of interest.",
@@ -1816,6 +1873,7 @@ def build_manuscript():
 
     doc.save(OUT_DOCX)
     patch_footnotes_in_docx(OUT_DOCX)
+    clean_core_metadata(OUT_DOCX, blinded=False)
     create_blinded_copy(OUT_DOCX, OUT_BLINDED)
     print("Saved manuscript to:", OUT_DOCX)
     print("Saved blinded copy to:", OUT_BLINDED)

@@ -29,7 +29,7 @@ Five functional intent primitives from a single uninterrupted Exercise B (`E2`) 
 
 - **Storage Audit**: Explains why PyTorch dynamic quantization yields only 13.57% savings (silently skipping `Conv1d`, which holds 79.15% of weights), whereas BatchNorm-folded full static INT8 QAT achieves **3.07x serialized** (56.2 KB `.pth`) and **3.86x raw binary Flash** (42.5 KB) compression with **1.69 KB** peak activation SRAM.
 - **Statistical Equivalence**: Full INT8 QAT provides formal paired TOST evidence of equivalence to FP32 within +/-1.0% on both chronological splitting (`p = 0.00081`) and 5-fold repetition-grouped CV (`p < 0.0001`), eliminating the -13.44 pp PTQ clipping failure observed on Subject S9.
-- **Per-Layer MCU Roofline** (224,832 MACs / 0.450 MFLOPs for a 200 ms window, calibrated to CMSIS-NN for Cortex-M7 with conservative platform-specific efficiencies across the remaining cores): Projects **0.72 ms** (ESP32-S3) to **7.96 ms** (64 MHz Cortex-M4F) inference and **0.12 to 0.67 mJ** per frame within a 200 ms closed-loop rehabilitation budget.
+- **Per-Layer MCU Roofline** (224,832 MACs / 0.450 MOPs for a 200 ms window, calibrated to CMSIS-NN for Cortex-M7 with conservative platform-specific efficiencies across the remaining cores): Projects **0.72 ms** (ESP32-S3) to **7.96 ms** (64 MHz Cortex-M4F) inference and **0.12 to 0.67 mJ** per frame within an average-case 200 ms closed-loop rehabilitation budget.
 
 ## Repository Structure
 
