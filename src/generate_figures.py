@@ -121,7 +121,7 @@ def make_fig1_pipeline(res: dict) -> None:
             "AdaptiveAvgPool + 2 Linear",
             "41,573 trainable params",
             "BN folding + static INT8",
-            "56.2 KB .pth (42.5 KB raw)"
+            "56.2 KiB .pth (42.5 KiB raw)"
         ],
         fc="#FFF5EB", ec="#B45309"
     )
@@ -133,7 +133,7 @@ def make_fig1_pipeline(res: dict) -> None:
             "Per-layer MCU Roofline",
             "6 wearable MCU targets",
             "0.72 to 7.96 ms projected",
-            "Inside 200 ms loop budget"
+            "Within avg 200 ms budget"
         ],
         fc="#F3E8FF", ec="#6B21A8"
     )
@@ -232,7 +232,7 @@ def make_fig2_pareto_and_storage(res: dict) -> None:
             markeredgecolor="white", markeredgewidth=0.6, zorder=4
         )
         ax1.annotate(
-            f"{label}\n({sz:.1f} KB, {mean_acc:.1f}%)",
+            f"{label}\n({sz:.1f} KiB, {mean_acc:.1f}%)",
             xy=(sz, mean_acc), xytext=offset, textcoords="offset points",
             fontsize=6.8, fontweight="bold" if mk == "*" else "normal",
             color=col, ha=ha_align, va="center",
@@ -242,7 +242,7 @@ def make_fig2_pareto_and_storage(res: dict) -> None:
 
     ax1.set_xlim(38, 186)
     ax1.set_ylim(80.5, 90.6)
-    ax1.set_xlabel("Serialized Model Size (KB)")
+    ax1.set_xlabel("Serialized Model Size (KiB)")
     ax1.set_ylabel("Per-Window Balanced Accuracy (%)")
     ax1.set_title("(a) Accuracy and Storage Pareto Frontier")
     ax1.grid(True, linestyle="--", alpha=0.35)
@@ -263,7 +263,7 @@ def make_fig2_pareto_and_storage(res: dict) -> None:
     bias_bn_st = (audit["total_biases"] * 4 + audit["total_biases"] * 5 + 48) / 1024.0
     meta_st = audit["pth_static_kb"] - (conv_w_st + lin_w_st + bias_bn_st)
 
-    cats = ["FP32\nBaseline\n(.pth)", "Dynamic\nINT8\n(Linear)", "Full Static\nINT8\n(.pth)", "Raw INT8\nPayload\n(Flash)"]
+    cats = ["FP32\nBaseline\n(.pth)", "Dynamic\nINT8\n(Linear)", "Full Static\nINT8\n(.pth)", "Raw INT8\nPayload\n(Analytic)"]
     x = np.arange(len(cats))
     conv_vals = np.array([conv_w_fp, conv_w_dyn, conv_w_st, conv_w_st])
     lin_vals = np.array([lin_w_fp, lin_w_dyn, lin_w_st, lin_w_st])
@@ -278,12 +278,12 @@ def make_fig2_pareto_and_storage(res: dict) -> None:
 
     totals = conv_vals + lin_vals + bias_vals + meta_vals
     for xi, tot in zip(x, totals):
-        ax2.text(xi, tot + 3.8, f"{tot:.1f} KB", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#1A202C")
+        ax2.text(xi, tot + 3.8, f"{tot:.1f} KiB", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#1A202C")
 
     ax2.set_xticks(x)
     ax2.set_xticklabels(cats, fontsize=7.2)
     ax2.set_ylim(0, 235)
-    ax2.set_ylabel("Storage Footprint (KB)")
+    ax2.set_ylabel("Storage Footprint (KiB)")
     ax2.set_title("(b) Byte-Level Quantization Storage Audit")
     ax2.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=6.8, ncol=1)
     ax2.grid(True, axis="y", linestyle="--", alpha=0.35)
@@ -432,12 +432,12 @@ def make_fig4_roofline_and_budget(res: dict) -> None:
     act = np.full(6, 65.0)
 
     h = 0.56
-    ax2.barh(y_pos, acq, h, label="Onset Lag (100 ms)", color="#93C5FD")
+    ax2.barh(y_pos, acq, h, label="Avg Onset (100 ms)", color="#93C5FD")
     ax2.barh(y_pos, prep, h, left=acq, label="Preproc. (2 ms)", color="#60A5FA")
     ax2.barh(y_pos, inf, h, left=acq + prep, label="INT8 Inference", color="#0F766E")
     ax2.barh(y_pos, act, h, left=acq + prep + inf, label="Actuation (65 ms)", color="#FBBF24")
 
-    ax2.axvline(200.0, color="#DC2626", linestyle="--", linewidth=1.3, label="200 ms Limit")
+    ax2.axvline(200.0, color="#DC2626", linestyle="--", linewidth=1.3, label="Avg 200 ms Target")
 
     for yi, inf_v, tot_v in zip(y_pos, inf, acq + prep + inf + act):
         ax2.text(
@@ -449,8 +449,8 @@ def make_fig4_roofline_and_budget(res: dict) -> None:
     ax2.set_yticklabels(mcu_labels, fontsize=7.1)
     ax2.invert_yaxis()
     ax2.set_xlim(0, 245)
-    ax2.set_xlabel("End-to-End Control Loop Latency (ms)")
-    ax2.set_title("(b) Closed-Loop Budget Across Target MCUs")
+    ax2.set_xlabel("Average-Case Control Loop Latency (ms)")
+    ax2.set_title("(b) Avg-Case 200 ms Control Budget")
     ax2.legend(
         loc="upper center", bbox_to_anchor=(0.48, -0.22),
         ncol=3, frameon=True, framealpha=0.95, fontsize=6.3,
