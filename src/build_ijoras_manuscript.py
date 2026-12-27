@@ -941,10 +941,10 @@ def build_manuscript():
         [f"Lu et al. (2023) {ct.cite('lu2023')}", "DB5 (10 subj., 18-class subset)", "Within-subj. rep. split", "EffiE lightweight CNN", "Edge device", "Real-time compact CNN"],
         [f"Benitez et al. (2025) {ct.cite('benitez2025')}", "DB2/DB3 finger cls.", "Within-subj. split", "Lightweight 1D/2D CNN", "Embedded MCU", "Edge finger decoding"],
         [f"Marbán Salgado et al. {ct.cite('marban2025')}", "Custom 1-ch (6 cls)", "Within-subj. split", "Bare-metal C ANN", "ESP32 (LX6)", "93.1%, 0.17 ms"],
-        [f"Gómez Izquierdo et al. {ct.cite('gomez2026')}", "Wrist reg. (5 subj.)", "Within-subj. continuous", "TinyML CNN (29.2 KB)", "Cortex-M7", "R^2^ = 0.92 (isolated wrist), 4.0 ms"],
+        [f"Gómez Izquierdo et al. {ct.cite('gomez2026')}", "Wrist reg. (5 subj.)", "Within-subj. continuous", "TinyML CNN (29.2 KB)", "Cortex-M7", "R\u00B2 = 0.92 (isolated wrist), 4.0 ms"],
         [f"Barrett and Hartley (Preprint) {ct.cite('barrett2026')}", "DB2 (40 subj., 7 cls)", "Within-user leak-safe rep.", "DS-CNN (27.5 KB INT8)", "Analytical", "75.2% win / 94.0% exec"],
         [f"Fasulo et al. (2026) {ct.cite('fasulo2026')}", "DB5/DB8/UCI-EMG", "Pretrain + fine-tune", "TinyMyo (3.6 MB Transf.)", "GAP9 MCU", "88.0 to 97.6%, 44.9 mJ"],
-        ["This Work (Full QAT)", "DB1 Ex. B (27 subj., 5 cls)", "Leak-safe rep. + 5-CV", "1D-CNN (42.5 KiB raw)", "6 MCU Roofline", f"{pct1(exp2['CNN_Static_QAT']['bal_acc_mean'])} win / {pct1(exp2['CNN_Static_QAT']['per_exec_bal_acc_mean'])} exec"],
+        ["This Work (Full QAT)", "DB1 Ex. B (27 subj., 5 cls)", "Leak-safe rep. + 5-CV", "1D-CNN (42.5 KiB anal. raw)", "6 MCU Roofline", f"{pct1(exp2['CNN_Static_QAT']['bal_acc_mean'])} win / {pct1(exp2['CNN_Static_QAT']['per_exec_bal_acc_mean'])} exec"],
     ]
     add_wide_table_band(
         doc,
