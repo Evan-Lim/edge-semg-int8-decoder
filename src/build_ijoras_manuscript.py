@@ -872,7 +872,8 @@ def build_manuscript():
         "efficiencies across five additional microcontroller platforms (nRF52840 Cortex-M4F, STM32L476RG "
         "Cortex-M4F, STM32H743 Cortex-M7, ESP32, and ESP32-S3), bounding inference latency to 0.72 ms to "
         "7.96 ms and energy to 0.12 mJ to 0.67 mJ well within an average-case 200 ms closed-loop rehabilitation "
-        f"control budget {ct.cite('farrell2007')}."
+        f"control budget {ct.cite('farrell2007')}. Figure 1 summarizes the end-to-end leakage-free decoding, "
+        "quantization storage audit, and pre-hardware microcontroller validation pipeline."
     )
 
     add_wide_figure(
